@@ -18,13 +18,14 @@ Legend: ✅ done · 🔄 in progress · ⏳ pending
 
 ## Phase 2 — Core cafe operations
 
-- ⏳ Menu: categories, items, variants, add-ons, availability, images
-- ⏳ Tables: visual floor, status, assignment
-- ⏳ POS: order creation, item customisation, discounts, holds, split bills
-- ⏳ Payments: cash / UPI / card / partial payments, cash sessions
-- ⏳ Kitchen Display System with station routing (beverage / hot / bakery)
-- ⏳ Supabase Realtime for KDS and order status
-- ⏳ Receipts (digital first, print later)
+- ✅ Menu: categories, items, variants, add-ons, availability, images
+- ✅ Tables: visual floor, live status, in-session order linked
+- ✅ POS: order creation with variants, add-ons, notes, discounts; draft or send-to-kitchen
+- ✅ Payments: cash / UPI / card / wallet / other; partial payments supported; `payments` trigger recomputes order status
+- ✅ Kitchen Display System: station routing + live tickets; lane filters; ageing warning at 8 min
+- ✅ Supabase Realtime wired for `orders`, `kitchen_tickets`, `tables`
+- ✅ Admin: orders list (filterable), employees CRUD + role change, settings (GST / currency / timezone / invoice prefix)
+- ⏳ Receipts (digital first, print later) — follow-up polish
 
 ## Phase 3 — Inventory
 
