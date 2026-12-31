@@ -51,11 +51,11 @@ Legend: ✅ done · 🔄 in progress · ⏳ pending
 
 ## Phase 5 — Financial analytics
 
-- ⏳ Daily / weekly / monthly / yearly revenue
-- ⏳ Gross sales → net sales → COGS → gross profit → net profit
-- ⏳ Product-level profitability
-- ⏳ Historical snapshots (never recompute past profit with today's prices or recipes)
-- ⏳ Graphs, exports (CSV / Excel)
+- ✅ Database views: `daily_sales`, `item_profitability`, `payment_method_daily`
+- ✅ Revenue & profit page: period filter, stat tiles (net sales, gross profit, expenses, net profit with margins), daily line chart (Recharts) of net sales / COGS / gross profit, daily P&L table, payment mix, and a plain-English breakdown of how the numbers add up
+- ✅ Reports hub: top 20 items by revenue with contribution and margin, period staff leaderboard, hour-of-day peak chart
+- ✅ Historical snapshots on order_items ensure past profit never changes when today's recipes or prices are edited
+- ⏳ CSV / Excel export (follow-up; the tables are already copy-pastable)
 
 ## Phase 6 — Quality & production readiness
 
