@@ -46,6 +46,23 @@ The complete operating system for a cafe. One product for the POS, the kitchen, 
 - **Recharts** for the revenue chart
 - **Lucide** icons
 
+## Deploy on Vercel
+
+The repo is Vercel-ready — build, images, middleware, server actions, Realtime all work on Vercel's default Next.js preset.
+
+1. **Create a Supabase project** at [supabase.com](https://supabase.com).
+2. **Run the migrations** in the SQL editor, in order:
+   `supabase/migrations/0001_init.sql` → `0002` → `0003` → `0004` → `0005`.
+3. **Push to GitHub** (already done for this repo).
+4. **Import to Vercel** → pick this repo → framework auto-detects as Next.js.
+5. **Add environment variables** (Settings → Environment Variables):
+   - `NEXT_PUBLIC_SUPABASE_URL` — your Supabase project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — the anon key
+   - `SUPABASE_SERVICE_ROLE_KEY` — the service role key (used server-side only, for `bootstrap_cafe`, `receive_goods`, `close_cash_session`)
+   - `NEXT_PUBLIC_APP_URL` — your production URL, e.g. `https://cafe-os.vercel.app`
+6. **Deploy.** First request may be slow (cold start) — subsequent are fast.
+7. In Supabase Auth → URL Configuration, add your Vercel URL to **Redirect URLs** and **Site URL**.
+
 ## Getting started
 
 ```bash
