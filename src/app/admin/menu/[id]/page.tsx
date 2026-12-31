@@ -31,9 +31,14 @@ export default async function MenuItemEditor({ params }: { params: Promise<{ id:
         title={item.name as string}
         subtitle="Item details, variants, and add-ons"
         right={
-          <Link href="/admin/menu" className="btn h-9 px-3 text-sm">
-            <ArrowLeft className="h-4 w-4" /> Back to menu
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href={`/admin/menu/${item.id}/recipe`} className="btn h-9 px-3 text-sm">
+              Recipe →
+            </Link>
+            <Link href="/admin/menu" className="btn h-9 px-3 text-sm">
+              <ArrowLeft className="h-4 w-4" /> Back to menu
+            </Link>
+          </div>
         }
       />
       <main className="p-6 space-y-8 max-w-5xl">

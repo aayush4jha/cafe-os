@@ -31,7 +31,7 @@ export default async function AdminOverview() {
 
   const todayIso = startOfToday().toISOString();
 
-  const [todayOrdersRes, recentOrdersRes, menuItemsRes] = await Promise.all([
+  const [todayOrdersRes, recentOrdersRes, menuItemsRes, inventoryRes] = await Promise.all([
     supabase
       .from("orders")
       .select("subtotal_minor, tax_minor, discount_minor, total_minor, status, created_at")
@@ -47,7 +47,15 @@ export default async function AdminOverview() {
       .from("menu_items")
       .select("id", { count: "exact", head: true })
       .eq("organization_id", user.organization_id!),
+    supabase
+      .from("inventory_items")
+      .select("current_stock, min_stock")
+      .eq("organization_id", user.organization_id!)
+      .eq("is_active", true),
   ]);
+  const lowStockCount = ((inventoryRes.data ?? []) as any[]).filter(
+    (r) => Number(r.current_stock) <= Number(r.min_stock)
+  ).length;
 
   const todayRows = (todayOrdersRes.data ?? []).filter((o: any) => o.status !== "cancelled");
   const revenueMinor = todayRows.reduce((s: number, o: any) => s + Number(o.total_minor ?? 0), 0);
@@ -63,9 +71,10 @@ export default async function AdminOverview() {
           <Stat label="Orders today" value={ordersCount} />
           <Stat label="Avg order value" value={formatMoney(aovMinor)} />
           <Stat
-            label="Menu items"
-            value={(menuItemsRes as any).count ?? 0}
-            hint={<Link href="/admin/menu" className="hover:underline">Edit menu →</Link>}
+            label="Low-stock items"
+            value={lowStockCount}
+            tone={lowStockCount > 0 ? "warn" : "default"}
+            hint={<Link href="/admin/inventory" className="hover:underline">Open inventory →</Link>}
           />
         </div>
 

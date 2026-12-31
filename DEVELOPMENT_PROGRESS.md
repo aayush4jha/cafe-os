@@ -29,12 +29,16 @@ Legend: ✅ done · 🔄 in progress · ⏳ pending
 
 ## Phase 3 — Inventory
 
-- ⏳ Inventory items, batches, units, thresholds
-- ⏳ Recipes / BOM — per menu item and per variant
-- ⏳ Automatic stock deduction on order completion (transaction-safe, idempotent)
-- ⏳ Stock movements: receive, consume, waste, damage, adjust, transfer
-- ⏳ Suppliers, purchase orders, GRN, partial deliveries
-- ⏳ Low-stock and expiry alerts
+- ✅ Inventory items with units (g/kg/ml/l/unit/piece/pack/bottle/slice/box), thresholds, reorder levels, per-item unit cost (weighted average on receipt)
+- ✅ Batches with batch number, expiry, supplier
+- ✅ Stock movements for every change (receipt / consumption / waste / damage / expiry / adjustment / transfer / return / reversal); trigger keeps `current_stock` + weighted `unit_cost_minor` in sync
+- ✅ Recipes / BOM per menu item (and per variant) + add-on recipes
+- ✅ Atomic stock deduction on order completion (`consume_order_stock` RPC + trigger). Idempotent: skips if a consumption movement already exists for the order. On cancel, reverses consumption.
+- ✅ Suppliers CRUD
+- ✅ Purchase orders (auto-numbered `PO-YYYYMMDD-NNNN`) with line items, total, status (draft → sent → partial → received)
+- ✅ Goods Received Notes (auto-numbered) with partial deliveries — a single `receive_goods` RPC writes GRN, items, batches, stock movements, PO status bump, all atomically
+- ✅ Staff waste entry page; admin per-item stock movements screen
+- ✅ Low-stock count on admin overview
 
 ## Phase 4 — Administration
 
