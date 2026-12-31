@@ -10,6 +10,7 @@ import {
   Settings,
   UtensilsCrossed,
   ClipboardList,
+  ClipboardCheck,
 } from "lucide-react";
 import { Sidebar, type NavItem } from "@/components/shell/sidebar";
 import { requireAdmin } from "@/lib/auth";
@@ -27,6 +28,7 @@ const NAV: NavItem[] = [
 
   { href: "/admin/employees", label: "Employees", icon: Users, group: "Team" },
   { href: "/admin/branches", label: "Branches & Tables", icon: Store, group: "Team" },
+  { href: "/admin/checklists", label: "Checklists", icon: ClipboardCheck, group: "Team" },
   { href: "/admin/settings", label: "Settings", icon: Settings, group: "Team" },
 ];
 

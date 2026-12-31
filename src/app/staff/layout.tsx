@@ -6,6 +6,8 @@ import {
   Boxes,
   ClipboardCheck,
   Users,
+  Banknote,
+  Clock3,
 } from "lucide-react";
 import { Sidebar, type NavItem } from "@/components/shell/sidebar";
 import { requireStaff } from "@/lib/auth";
@@ -16,26 +18,29 @@ function navFor(role: Role | null): NavItem[] {
     { href: "/staff", label: "Home", icon: LayoutDashboard },
   ];
   const posItem: NavItem = { href: "/staff/pos", label: "POS", icon: Receipt, group: "Service" };
+  const ordersItem: NavItem = { href: "/staff/orders", label: "Orders", icon: Receipt, group: "Service" };
   const tablesItem: NavItem = { href: "/staff/tables", label: "Tables", icon: LayoutGrid, group: "Service" };
   const kdsItem: NavItem = { href: "/staff/kds", label: "Kitchen", icon: ChefHat, group: "Kitchen" };
   const invItem: NavItem = { href: "/staff/inventory", label: "Inventory", icon: Boxes, group: "Inventory" };
   const checklistItem: NavItem = { href: "/staff/checklists", label: "Checklists", icon: ClipboardCheck, group: "Shift" };
+  const cashItem: NavItem = { href: "/staff/cash", label: "Cash drawer", icon: Banknote, group: "Shift" };
+  const attendanceItem: NavItem = { href: "/staff/attendance", label: "My attendance", icon: Clock3, group: "Shift" };
   const customersItem: NavItem = { href: "/staff/customers", label: "Customers", icon: Users, group: "Service" };
 
   switch (role) {
     case "cashier":
-      return [...base, posItem, tablesItem, customersItem, checklistItem];
+      return [...base, posItem, ordersItem, tablesItem, customersItem, cashItem, checklistItem, attendanceItem];
     case "waiter":
-      return [...base, tablesItem, posItem, customersItem, checklistItem];
+      return [...base, tablesItem, posItem, ordersItem, customersItem, checklistItem, attendanceItem];
     case "kitchen":
     case "barista":
-      return [...base, kdsItem, checklistItem];
+      return [...base, kdsItem, checklistItem, attendanceItem];
     case "inventory":
-      return [...base, invItem, checklistItem];
+      return [...base, invItem, checklistItem, attendanceItem];
     case "manager":
     case "owner":
     case "admin":
-      return [...base, posItem, tablesItem, kdsItem, invItem, customersItem, checklistItem];
+      return [...base, posItem, ordersItem, tablesItem, kdsItem, invItem, customersItem, cashItem, checklistItem, attendanceItem];
     default:
       return base;
   }

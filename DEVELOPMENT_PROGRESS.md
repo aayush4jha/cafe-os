@@ -42,10 +42,12 @@ Legend: ✅ done · 🔄 in progress · ⏳ pending
 
 ## Phase 4 — Administration
 
-- ⏳ Expenses with categories, approvals, recurring expenses
-- ⏳ Attendance, shifts, breaks
-- ⏳ Cash reconciliation, opening / closing balance, shift reports
-- ⏳ Full audit log viewer
+- ✅ Expense categories + expenses (date, category, vendor, payment method, invoice, filterable by period, with totals + avg/day)
+- ✅ Attendance: clock in / out / break start / break end, per-user log
+- ✅ Cash sessions: open with opening float, close with counted cash, variance computed server-side (`close_cash_session` RPC), session list with expected / counted / variance
+- ✅ Checklists: admin builds templates (opening / closing / cleaning / hygiene / equipment / custom), staff runs them with per-item check-off, completion log
+- ⏳ Shifts schedule UI (table exists)
+- ⏳ Full audit-log viewer (table exists)
 
 ## Phase 5 — Financial analytics
 
