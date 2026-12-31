@@ -35,6 +35,13 @@ export async function getSessionUser(): Promise<SessionUser | null> {
 export async function requireAdmin() {
   const user = await getSessionUser();
   if (!user) redirect("/login?next=/admin");
+  if (!user.role) {
+    // Logged in but no cafe linked — send to login with a clear message
+    // instead of bouncing them between /admin and /staff forever.
+    redirect(
+      `/login?error=${encodeURIComponent("This account isn't linked to a cafe yet")}`
+    );
+  }
   if (!canAccessAdmin(user.role)) redirect("/staff");
   return user;
 }
@@ -42,6 +49,11 @@ export async function requireAdmin() {
 export async function requireStaff() {
   const user = await getSessionUser();
   if (!user) redirect("/login?next=/staff");
+  if (!user.role) {
+    redirect(
+      `/login?error=${encodeURIComponent("This account isn't linked to a cafe yet")}`
+    );
+  }
   if (!canAccessStaff(user.role)) redirect("/login");
   return user;
 }

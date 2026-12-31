@@ -16,13 +16,28 @@ export async function loginAction(formData: FormData) {
     redirect(`/login?error=${encodeURIComponent(error?.message ?? "Sign in failed")}`);
   }
 
-  if (next) redirect(next);
-
+  // Look up the user's role from the employees table (bypassing cookie-client
+  // RLS surprises by asking via a plain select — RLS will let them see their
+  // own row once current_org() resolves).
   const { data: profile } = await supabase
     .from("employees")
     .select("role")
     .eq("user_id", data.user.id)
     .maybeSingle();
 
-  redirect(landingFor((profile?.role as Role | null) ?? null));
+  const role = (profile?.role as Role | null) ?? null;
+
+  // If the account exists but isn't linked to any cafe, don't send them on a
+  // redirect loop — sign them out and show a clear error.
+  if (!role) {
+    await supabase.auth.signOut();
+    redirect(
+      `/login?error=${encodeURIComponent(
+        "This account isn't linked to a cafe. Sign up to create one, or ask an owner to invite you."
+      )}`
+    );
+  }
+
+  if (next) redirect(next);
+  redirect(landingFor(role));
 }

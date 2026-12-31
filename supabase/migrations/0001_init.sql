@@ -96,26 +96,31 @@ create index if not exists audit_org_idx on audit_logs(organization_id, created_
 -- ------------------------------------------------------------------
 -- Helpers used by RLS
 -- ------------------------------------------------------------------
+-- These helpers must run as `security definer` so they can read employees
+-- without being blocked by the very RLS policies that depend on them.
 create or replace function current_org()
 returns uuid
-language sql stable
+language sql stable security definer
+set search_path = public, auth
 as $$
-  select organization_id from employees where user_id = auth.uid() limit 1;
+  select organization_id from public.employees where user_id = auth.uid() limit 1;
 $$;
 
 create or replace function current_role_name()
 returns employee_role
-language sql stable
+language sql stable security definer
+set search_path = public, auth
 as $$
-  select role from employees where user_id = auth.uid() limit 1;
+  select role from public.employees where user_id = auth.uid() limit 1;
 $$;
 
 create or replace function is_admin()
 returns boolean
-language sql stable
+language sql stable security definer
+set search_path = public, auth
 as $$
   select coalesce(
-    (select role in ('owner','admin') from employees where user_id = auth.uid() limit 1),
+    (select role in ('owner','admin') from public.employees where user_id = auth.uid() limit 1),
     false
   );
 $$;

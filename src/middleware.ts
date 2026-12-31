@@ -30,6 +30,20 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
+
+  // On the sign-up / sign-in / logout pages with no valid session, wipe any
+  // stale Supabase cookies left over from earlier failed attempts. This keeps
+  // request headers small and makes "open a new tab" a reliable reset.
+  const isAuthEntry =
+    pathname === "/signup" ||
+    pathname === "/login" ||
+    pathname === "/logout";
+  if (isAuthEntry && !user) {
+    for (const c of request.cookies.getAll()) {
+      if (c.name.startsWith("sb-")) response.cookies.delete(c.name);
+    }
+  }
+
   const isProtected =
     pathname.startsWith("/admin") ||
     pathname.startsWith("/staff") ||
